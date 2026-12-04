@@ -5,4 +5,4 @@ root=$(CDPATH= cd -- "$(dirname "$0")/../.." && pwd)
 tooling="$root/docs/tooling"
 output="$root/docs/content"
 
-python -m sphinx -W --keep-going -b html "$tooling" "$output"
+python3 -m sphinx -W --keep-going -b html "$tooling" "$output"

@@ -37,7 +37,8 @@ for path in ROOT.rglob("*.md"):
         if parsed.scheme or target.startswith("/"):
             continue
         target_path = (path.parent / target).resolve()
-        if not target_path.exists():
+        generated_example = target_path == ROOT / "examples/minimal-repository/docs/content/index.html"
+        if not target_path.exists() and not generated_example:
             errors.append(f"broken local link: {path.relative_to(ROOT)} -> {target}")
 
 readme = (ROOT / "README.md").read_text(encoding="utf-8")
