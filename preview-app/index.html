@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Reference docs preview</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">RD</span>
+      <div>
+        <strong>Reference docs</strong>
+        <span class="eyebrow">Qualcomm preview workspace</span>
+      </div>
+    </div>
+    <div class="topbar-status">
+      <span class="status-dot"></span>
+      <span>Preview only</span>
+      <span class="divider"></span>
+      <span>Source read-only</span>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section class="source-panel" aria-labelledby="source-title">
+      <div class="section-heading">
+        <div>
+          <span class="eyebrow">Source setup</span>
+          <h1 id="source-title">Start a representative review</h1>
+        </div>
+        <span class="run-id" id="run-id">Run PREVIEW-017</span>
+      </div>
+      <form class="source-form" id="source-form">
+        <label>
+          Repository URL
+          <input id="repo-url" value="https://github.com/qualcomm/qli-example" autocomplete="off">
+        </label>
+        <label>
+          Branch or ref
+          <input id="repo-ref" value="main" autocomplete="off">
+        </label>
+        <label>
+          Destination (write later)
+          <input id="destination" value="https://github.com/jackson/qli-example-docs" autocomplete="off">
+        </label>
+        <button class="primary-button" type="submit">Validate source</button>
+      </form>
+      <div class="safety-line" id="safety-line" role="status">
+        <span class="check-icon" aria-hidden="true">+</span>
+        Read access is simulated for this prototype. No commits, branches, or source writes are available in preview.
+      </div>
+    </section>
+
+    <nav class="stepper" aria-label="Preview lifecycle">
+      <button class="step active" data-step="source"><span>1</span>Source</button>
+      <button class="step" data-step="inventory"><span>2</span>Inventory</button>
+      <button class="step" data-step="preview"><span>3</span>Preview</button>
+      <button class="step" data-step="refine"><span>4</span>Refine</button>
+      <button class="step" data-step="approve"><span>5</span>Approve scope</button>
+    </nav>
+
+    <section class="workspace" aria-label="Preview workspace">
+      <aside class="inventory-panel panel">
+        <div class="panel-heading">
+          <div>
+            <span class="eyebrow">Frozen snapshot</span>
+            <h2>Repository inventory</h2>
+          </div>
+          <button class="icon-button" id="refresh-inventory" title="Refresh inventory" aria-label="Refresh inventory">↻</button>
+        </div>
+        <div class="snapshot">
+          <div><span>Resolved SHA</span><strong id="resolved-sha">7e8c1b2</strong></div>
+          <div><span>Traversal</span><strong class="success-text">Complete</strong></div>
+        </div>
+        <div class="metric-grid">
+          <div><strong>411</strong><span>Files scanned</span></div>
+          <div><strong>4</strong><span>Profiles</span></div>
+          <div><strong>38</strong><span>Excluded</span></div>
+          <div><strong>4</strong><span>Representatives</span></div>
+        </div>
+        <div class="filter-row">
+          <label class="search-field">
+            <span aria-hidden="true">⌕</span>
+            <input id="file-filter" placeholder="Filter files" aria-label="Filter files">
+          </label>
+          <button class="filter-button" id="show-supported" type="button" aria-pressed="true">Supported</button>
+        </div>
+        <div class="file-list" id="file-list"></div>
+        <div class="exclusion-note">
+          <span class="warning-icon" aria-hidden="true">!</span>
+          <span><strong>38 excluded</strong><br>Generated, vendor, binary, and build output.</span>
+        </div>
+      </aside>
+
+      <section class="proposal-panel panel" aria-labelledby="proposal-title">
+        <div class="panel-heading">
+          <div>
+            <span class="eyebrow">Representative proposal <span id="proposal-version">v3</span></span>
+            <h2 id="proposal-title">src/client/session.cpp</h2>
+          </div>
+          <span class="state-badge ready"><span class="status-dot"></span>Ready to review</span>
+        </div>
+        <div class="proposal-meta">
+          <span>C++ · QLI client profile</span>
+          <span>1 of 4 representative files</span>
+          <span>Source SHA 7e8c1b2</span>
+        </div>
+        <div class="tab-row" role="tablist" aria-label="Proposal views">
+          <button class="tab active" data-tab="proposal" role="tab" aria-selected="true">Proposed docs</button>
+          <button class="tab" data-tab="comments" role="tab" aria-selected="false">Existing comments <span class="tab-count">2</span></button>
+          <button class="tab" data-tab="rendered" role="tab" aria-selected="false">Rendered impact</button>
+        </div>
+        <div class="proposal-content" id="proposal-content"></div>
+      </section>
+
+      <aside class="review-panel panel">
+        <div class="panel-heading">
+          <div>
+            <span class="eyebrow">Decision surface</span>
+            <h2>Review controls</h2>
+          </div>
+          <button class="icon-button" title="Open run history" aria-label="Open run history">◷</button>
+        </div>
+        <section class="audit-section">
+          <div class="subheading"><h3>Truth audit</h3><span class="state-badge passed">Passed</span></div>
+          <ul class="audit-list">
+            <li><span class="audit-check">✓</span><span>Signature and implementation agree</span></li>
+            <li><span class="audit-check">✓</span><span>Existing docs checked for contradiction</span></li>
+            <li><span class="audit-check">✓</span><span>Idiomatic C++ reference style</span></li>
+          </ul>
+          <button class="text-button" id="open-evidence" type="button">Open evidence ledger <span aria-hidden="true">→</span></button>
+        </section>
+        <section class="chat-section">
+          <div class="subheading"><h3>Ask the agent</h3><span class="muted">Preview context</span></div>
+          <div class="chat-log" id="chat-log" aria-live="polite">
+            <div class="chat-message agent">The comment describes the session lifecycle visible in the constructor and close path. I kept the example out because the input is a composed client object.</div>
+          </div>
+          <form class="chat-form" id="chat-form">
+            <input id="chat-input" placeholder="Ask why this was proposed..." autocomplete="off">
+            <button class="send-button" aria-label="Send question" type="submit">↑</button>
+          </form>
+        </section>
+        <section class="approval-section">
+          <div class="subheading"><h3>Approval scope</h3><span class="muted">No destination write</span></div>
+          <div class="scope-control" role="group" aria-label="Approval scope">
+            <button class="scope-option active" data-scope="file" type="button">One file</button>
+            <button class="scope-option" data-scope="type" type="button">File type</button>
+            <button class="scope-option" data-scope="repo" type="button">Full repo</button>
+          </div>
+          <label class="preference-toggle">
+            <input id="save-preference" type="checkbox" checked>
+            <span>Save refinements as durable preferences</span>
+          </label>
+          <button class="approve-button" id="approve-button" type="button">Approve one file for staging</button>
+          <p class="approval-note" id="approval-note">Staging generates and audits output only. A separate acceptance and destination authorization are required later.</p>
+        </section>
+      </aside>
+    </section>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
